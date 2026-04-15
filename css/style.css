@@ -1,0 +1,123 @@
+/* --- Global Styles --- */
+body {
+    background-color: #dedede;
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+}
+
+/* Paragraph styles */
+p {
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+a {
+    color: #000;
+    text-decoration: none;
+}
+
+/* --- REMEMBER create Mobile version with no media query --- */
+.grid {
+    display: grid;
+    /* One column grid */
+    grid-template-columns: 1fr;
+    /* 10px gap */
+    gap: 10px;
+}
+
+figure {
+    margin: 0;
+    background-color: #fff;
+    padding: 10px;
+}
+
+figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+figcaption {
+    text-align: center;
+    padding-top: 10px;
+}
+
+/* --- Tablet View (772px) --- */
+@media screen and (min-width: 772px) {
+    .grid {
+        /* 2 column grid */
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    figure {
+        /* Circular shape */
+        border-radius: 50%;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: 2px solid transparent;
+    }
+
+    /* Last figure takes up both columns */
+    figure:last-child {
+        /* 2 columns */
+        grid-column: span 2;
+        aspect-ratio: auto;
+        /* pill shape */
+        border-radius: 500px;
+        min-height: 250px;
+    }
+}
+
+/* --- Large Screen View (992px) --- */
+@media screen and (min-width: 992px) {
+    .grid {
+        /* fr is shortcut to %s */
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    figure,
+    figure:last-child {
+        /* Removing border radius */
+        border-radius: 0;
+        aspect-ratio: auto;
+    }
+
+    /* every third figure takes up two columns */
+    figure:nth-of-type(3n) {
+        /* make those images span into 2 columns */
+        grid-column: 1 / span 2;
+
+    }
+}
+
+/* --- Dark Mode --- */
+@media (prefers-color-scheme: dark) {
+    figure {
+        background-color: #222;
+        color: #ffef96;
+        border: 2px solid #000;
+
+    }
+}
+
+/* --- Prefers Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        /* Remove scroll */
+        scroll-behavior: auto;
+    }
+}
